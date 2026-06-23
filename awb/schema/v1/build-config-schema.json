@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chapter::BuildConfig-Schema",
+  "description": "ビルド設定用のスキーマ",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "with_text": {
+      "type": "object",
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/filename_list"
+        },
+        "tail": {
+          "$ref": "#/$defs/filename_list"
+        },
+        "ordered": {
+          "$ref": "#/$defs/ordered_filename_list"
+        }
+      },
+      "additionalProperties": false
+    },
+    "without_text": {
+      "type": "object",
+      "properties": {
+        "additional": {
+          "$ref": "#/$defs/filename_list"
+        },
+        "ordered": {
+          "$ref": "#/$defs/ordered_filename_list"
+        },
+        "ignore": {
+          "$ref": "#/$defs/filename_list"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "filename_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "ordered_filename_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/filename_list"
+      },
+      "minItems": 1
+    }
+  }
+}

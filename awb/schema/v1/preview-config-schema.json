@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Preview-Config-Schema",
+  "description": "Previewビルド設定用のスキーマ",
+  "$defs": {
+    "filenameArray": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "storyArray": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "description": "start"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "description": "end"
+        }
+      ],
+      "items": false
+    }
+  },
+  "type": "object",
+  "required": ["based_on", "files"],
+  "properties": {
+    "based_on": {
+      "type": "string"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 1,
+        "oneOf": [
+          {
+            "required": ["with_text"],
+            "properties": {
+              "with_text": { "$ref": "#/$defs/filenameArray" }
+            }
+          },
+          {
+            "required": ["without_text"],
+            "properties": {
+              "without_text": { "$ref": "#/$defs/filenameArray" }
+            }
+          },
+          {
+            "required": ["story"],
+            "properties": {
+              "story": { "$ref": "#/$defs/storyArray" }
+            }
+          },
+          {
+            "required": ["preview"],
+            "properties": {
+              "preview": { "$ref": "#/$defs/filenameArray" }
+            }
+          },
+          {
+            "required": ["preview_noresize"],
+            "properties": {
+              "preview_noresize": { "$ref": "#/$defs/filenameArray" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}
